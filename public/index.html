@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff6e8">
+  <meta name="description" content="Mochi Mayhem — a multiplayer snack festival party game.">
+  <title>Mochi Mayhem — The Great Snack Festival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <header class="topbar"><a class="brand" href="#" id="brandHome"><span class="brand-icon">🍡</span><span>mochi<span class="brand-pink">mayhem</span><small>THE GREAT SNACK FESTIVAL</small></span></a><div class="top-actions"><span class="online-dot"></span><span>Party mode</span><button class="sound-btn" id="soundToggle" aria-label="Toggle sound">🔊</button></div></header>
+  <main id="app">
+    <section class="screen active" id="homeScreen">
+      <div class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span>✦</span> A multiplayer snack adventure <span>✦</span></div>
+          <h1>Let the<br><span class="pink">snack</span> games<br>begin!</h1>
+          <p class="hero-lead">Gather ingredients, craft secret recipes and become the ultimate festival chef. May the sweetest snack win!</p>
+          <div class="hero-buttons"><button class="btn primary big" id="playBtn">Let's play! <span>→</span></button><button class="btn secondary big" id="rulesBtn">How to play <span>?</span></button></div>
+          <div class="hero-meta"><span>👯 2–4 players</span><span>⏱️ 5–8 minutes</span><span>🌈 No sign-up</span></div>
+        </div>
+        <div class="hero-art"><div class="sunburst"></div><div class="floating f1">🍓</div><div class="floating f2">✨</div><div class="floating f3">🍪</div><div class="island"><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="stall"><span>🍦</span><b>SNACK<br>SHACK</b></div><div class="mascot mascot-one">🍡<i>♥</i></div><div class="mascot mascot-two">🍓</div><div class="mascot mascot-three">🫐</div><div class="island-sign">MOCHI ISLAND</div></div><div class="art-caption">A little strategy. A lot of sweet chaos.</div></div>
+      </div>
+      <div class="feature-strip"><div><span>🍬</span><b>Pick & craft</b><small>Collect tasty ingredients</small></div><div><span>🎭</span><b>Play your way</b><small>Unique character powers</small></div><div><span>🏆</span><b>Sweet victory</b><small>Outscore your friends</small></div></div>
+    </section>
+    <section class="screen" id="setupScreen">
+      <button class="back-link" data-screen="homeScreen">← Back home</button>
+      <div class="panel setup-panel"><div class="panel-heading"><span class="mini-sticker">🍓</span><div><div class="eyebrow">FIRST, THE FUN PART</div><h2>Who's joining the festival?</h2><p>Pick your chef identity, then invite friends or challenge the bot.</p></div></div>
+        <label class="field-label" for="nickname">Your nickname</label><input id="nickname" class="text-input" maxlength="18" placeholder="e.g. MochiMaster" autocomplete="nickname">
+        <div class="field-label">Choose your snack buddy</div><div class="character-grid" id="characterGrid"></div>
+        <div class="setup-actions"><button class="btn primary" id="createBtn">Create a friends room <span>＋</span></button><button class="btn secondary" id="botBtn" type="button">🤖 Play solo vs Mochi Bot</button><div class="or-line"><span>OR JOIN A FRIEND</span></div><div class="join-row"><input id="roomCode" class="text-input code-input" maxlength="6" placeholder="ROOM CODE" autocomplete="off"><button class="btn secondary" id="joinBtn">Join room →</button></div></div>
+        <div class="error-text" id="setupError" role="alert"></div>
+      </div>
+    </section>
+    <section class="screen" id="lobbyScreen">
+      <button class="back-link" id="leaveLobby">← Leave room</button>
+      <div class="panel lobby-panel"><div class="lobby-title"><div><div class="eyebrow">YOUR PARTY IS READY</div><h2>Snack squad assemble!</h2><p>Invite your pals with this room code.</p></div><div class="room-code-box"><small>ROOM CODE</small><strong id="lobbyCode">------</strong><button id="copyCode" class="copy-btn">Copy code</button></div></div>
+        <div class="player-header"><b>Players <span id="playerCount">1/4</span></b><span>Need at least 2 players to start</span></div><div class="lobby-players" id="lobbyPlayers"></div>
+        <div class="lobby-bottom"><div class="waiting-note" id="waitingNote">✨ Waiting for more snack lovers...</div><button class="btn primary" id="startBtn" disabled>Start the festival <span>→</span></button></div>
+        <div class="error-text" id="lobbyError" role="alert"></div>
+      </div>
+    </section>
+    <section class="screen" id="gameScreen">
+      <div class="game-top"><div><div class="eyebrow">MOCHI ISLAND • LIVE MATCH</div><h2>Snack showdown!</h2></div><div class="game-top-actions"><button class="btn secondary small" id="helpGameBtn" type="button">❔ How to play</button><button class="btn secondary small" id="leaveGameBtn" type="button">↩ Leave match</button><div class="round-pill">ROUND <b id="roundNumber">1</b><span>/ 6</span></div></div></div>
+      <div class="game-layout"><aside class="score-card"><h3>🏆 Snack squad</h3><div id="scorePlayers"></div><div class="recipe-secret" id="secretRecipe"><small>YOUR SECRET RECIPE</small><b>Loading...</b></div><div class="inventory"><h4>Your basket <span id="inventoryCount">0/5</span></h4><div id="inventoryItems" class="inventory-items"></div></div></aside>
+        <div class="arena"><div class="phase-banner" id="phaseBanner"><span>🧺</span><div><b>Pick an ingredient!</b><small>Choose one item from the market.</small></div><div class="timer" id="timer">30</div></div>
+          <div class="market-title"><div><h3>Today's market</h3><p>One ingredient per chef • First come, first served</p></div><span class="market-count" id="selectionCount">0 selected</span></div>
+          <div class="market-grid" id="marketGrid"></div>
+          <div class="recipe-tools"><div><b>📖 Recipe book</b><small>Match ingredients to craft snacks and earn points.</small></div><button class="btn secondary small" id="recipeBookToggle" type="button" aria-expanded="true">Hide recipes</button></div>
+          <div class="recipe-book" id="recipeBook" aria-live="polite"></div>
+          <div class="event-card hidden" id="eventCard"></div>
+          <div class="arena-actions"><button class="btn secondary small" id="abilityBtn">✨ Use character power</button><button class="btn primary small" id="finishTurnBtn">Continue →</button></div>
+          <div class="game-feed" id="gameFeed" aria-live="polite">Welcome to the festival!</div>
+        </div></div>
+    </section>
+    <section class="screen" id="resultsScreen"><div class="panel results-panel"><div class="winner-confetti">🎉 ✨ 🎊</div><div class="eyebrow">THE FESTIVAL IS OVER</div><h1>Sweet victory!</h1><p id="winnerText">Our champion has been crowned.</p><div id="finalRanking" class="final-ranking"></div><div class="results-actions"><button class="btn primary" id="rematchBtn">Play again ↻</button><button class="btn secondary" id="homeBtn">Back to home</button></div></div></section>
+    <section class="screen" id="rulesScreen"><button class="back-link" data-screen="homeScreen">← Back</button><div class="panel rules-panel"><div class="eyebrow">THE QUICK & SWEET GUIDE</div><h2>How to play 🍡</h2><div class="rule-list"><article><span>1</span><div><b>Join the party</b><p>Create a room and share your 6-character code. Invite 1–5 friends.</p></div></article><article><span>2</span><div><b>Pick ingredients</b><p>Each round, choose one ingredient from the shared market. Choices are revealed together.</p></div></article><article><span>3</span><div><b>Craft your recipe</b><p>Collect the right ingredients to complete recipes and earn points. Your secret recipe gives you a bonus!</p></div></article><article><span>4</span><div><b>Use your special power</b><p>Every snack buddy has one unique ability. Pick the perfect moment to use it.</p></div></article><article><span>5</span><div><b>Survive festival chaos</b><p>Festival events change the rules. Adapt, craft and score across six rounds.</p></div></article><article><span>6</span><div><b>Claim the crown</b><p>The chef with the highest score after round six wins. Ties can share the crown!</p></div></article></div><button class="btn primary" id="rulesPlay">Got it! Let's play</button></div></section>
+  </main>
+  <div class="tutorial-backdrop hidden" id="tutorialOverlay" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+    <div class="tutorial-panel">
+      <div class="eyebrow">YOUR FIRST FESTIVAL? START HERE!</div>
+      <h2 id="tutorialTitle">Welcome, snack chef! 🍡</h2>
+      <p class="tutorial-intro">Your goal is to craft recipes, earn points and finish with the sweetest score.</p>
+      <ol class="tutorial-steps">
+        <li><span>1</span><div><b>Pick one ingredient each round</b><small>Choose an untaken item from the shared market. Your basket carries over to the next round.</small></div></li>
+        <li><span>2</span><div><b>Check your Recipe Book</b><small>Collect every ingredient shown on a recipe card. Progress updates as your basket changes.</small></div></li>
+        <li><span>3</span><div><b>Craft automatically and score</b><small>At round scoring, one complete recipe is crafted automatically. Its ingredients are used up. A secret-recipe match earns +4 bonus points.</small></div></li>
+        <li><span>4</span><div><b>Use your character power</b><small>You have one special ability for the whole match. Use it during the event phase when available.</small></div></li>
+        <li><span>5</span><div><b>Watch the festival events</b><small>Events can add bonuses or cause trouble. Protect your basket and adapt!</small></div></li>
+        <li><span>6</span><div><b>Play six rounds</b><small>Highest total score wins. In solo mode, your rival is Mochi Bot.</small></div></li>
+      </ol>
+      <div class="tutorial-tip">💡 Tip: Ingredient collecting alone does not score points. Complete a recipe combination!</div>
+      <button class="btn primary" id="tutorialContinue" type="button">Got it — let's cook!</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
